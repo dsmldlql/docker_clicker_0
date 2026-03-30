@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  chrome-python:
+    image: dorowu/ubuntu-desktop-lxde-vnc:latest
+    container_name: chrome_python
+    shm_size: 2gb
+    ports:
+      - "5900:5900"           # VNC port
+      - "6901:6901"           # noVNC (web browser access)
+    environment:
+      - VNC_PASSWORD=
+      - RESOLUTION=1366x768
+    volumes:
+      - ./scripts:/home/scripts
+      - ./downloads:/home/downloads
+    cap_add:
+      - SYS_ADMIN
+    network_mode: bridge
