@@ -1,0 +1,10 @@
+{
+    "container_id": 1,
+    "login": "user1@example.com",
+    "password": "secret123",
+    "target_url": "https://example.com",
+    "work_interval_sec": 60,
+    "pause_interval_sec": 30,
+    "auto_close_chrome": true,
+    "log_level": "INFO"
+}

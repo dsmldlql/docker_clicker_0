@@ -3,80 +3,115 @@ version: '3.8'
 services:
   # Контейнер 1: Chrome + Python (основной)
   chrome-1:
-    image: dorowu/ubuntu-desktop-lxde-vnc:latest
+    build: .
     container_name: chrome_1
     shm_size: 2gb
     ports:
-      - "6901:6901"
-      - "5901:5900"
+      - "6970:80"            # noVNC (web browser)
+      - "5970:5900"          # VNC
     environment:
       - VNC_PASSWORD=
       - RESOLUTION=1366x768
+      - CONTAINER_ID=1
     volumes:
-      - ./scripts/1:/home/scripts
-      - ./downloads/1:/home/downloads
-    network_mode: bridge
+      - ./scripts:/home/scripts
+      - ./configs/1:/home/config
+      - /home/dmitrii/data/docker-clicker/downloads-1:/home/downloads
+      - ./chrome-profiles/1:/home/.config/google-chrome
+      - ./prompts:/home/prompts
+      - ./templates:/home/templates
+      - ./datasets:/home/datasets
+    cap_add:
+      - SYS_ADMIN
 
   # Контейнер 2: Chrome + Python (второй)
   chrome-2:
-    image: dorowu/ubuntu-desktop-lxde-vnc:latest
+    build: .
     container_name: chrome_2
     shm_size: 2gb
     ports:
-      - "6902:6901"
-      - "5902:5900"
+      - "6971:80"            # noVNC (web browser)
+      - "5971:5900"          # VNC
     environment:
       - VNC_PASSWORD=
       - RESOLUTION=1366x768
+      - CONTAINER_ID=2
     volumes:
-      - ./scripts/2:/home/scripts
-      - ./downloads/2:/home/downloads
-    network_mode: bridge
+      - ./scripts:/home/scripts
+      - ./configs/2:/home/config
+      - /home/dmitrii/data/docker-clicker/downloads-2:/home/downloads
+      - ./chrome-profiles/2:/home/.config/google-chrome
+      - ./prompts:/home/prompts
+      - ./templates:/home/templates
+      - ./datasets:/home/datasets
+    cap_add:
+      - SYS_ADMIN
 
   # Контейнер 3: Chrome + Python (третий)
   chrome-3:
-    image: dorowu/ubuntu-desktop-lxde-vnc:latest
+    build: .
     container_name: chrome_3
     shm_size: 2gb
     ports:
-      - "6903:6901"
-      - "5903:5900"
+      - "6972:80"            # noVNC (web browser)
+      - "5972:5900"          # VNC
     environment:
       - VNC_PASSWORD=
       - RESOLUTION=1366x768
+      - CONTAINER_ID=3
     volumes:
-      - ./scripts/3:/home/scripts
-      - ./downloads/3:/home/downloads
-    network_mode: bridge
+      - ./scripts:/home/scripts
+      - ./configs/3:/home/config
+      - /home/dmitrii/data/docker-clicker/downloads-3:/home/downloads
+      - ./chrome-profiles/3:/home/.config/google-chrome
+      - ./prompts:/home/prompts
+      - ./templates:/home/templates
+      - ./datasets:/home/datasets
+    cap_add:
+      - SYS_ADMIN
 
   # Контейнер 4: Chrome + Python (четвёртый)
   chrome-4:
-    image: dorowu/ubuntu-desktop-lxde-vnc:latest
+    build: .
     container_name: chrome_4
     shm_size: 2gb
     ports:
-      - "6904:6901"
-      - "5904:5900"
+      - "6973:80"            # noVNC (web browser)
+      - "5973:5900"          # VNC
     environment:
       - VNC_PASSWORD=
       - RESOLUTION=1366x768
+      - CONTAINER_ID=4
     volumes:
-      - ./scripts/4:/home/scripts
-      - ./downloads/4:/home/downloads
-    network_mode: bridge
+      - ./scripts:/home/scripts
+      - ./configs/4:/home/config
+      - /home/dmitrii/data/docker-clicker/downloads-4:/home/downloads
+      - ./chrome-profiles/4:/home/.config/google-chrome
+      - ./prompts:/home/prompts
+      - ./templates:/home/templates
+      - ./datasets:/home/datasets
+    cap_add:
+      - SYS_ADMIN
 
   # Контейнер 5: Chrome + Python (пятый)
   chrome-5:
-    image: dorowu/ubuntu-desktop-lxde-vnc:latest
+    build: .
     container_name: chrome_5
     shm_size: 2gb
     ports:
-      - "6905:6901"
-      - "5905:5900"
+      - "6974:80"            # noVNC (web browser)
+      - "5974:5900"          # VNC
     environment:
       - VNC_PASSWORD=
       - RESOLUTION=1366x768
+      - CONTAINER_ID=5
     volumes:
-      - ./scripts/5:/home/scripts
-      - ./downloads/5:/home/downloads
-    network_mode: bridge
+      - ./scripts:/home/scripts
+      - ./configs/5:/home/config
+      - /home/dmitrii/data/docker-clicker/downloads-5:/home/downloads
+      - ./chrome-profiles/5:/home/.config/google-chrome
+      - ./prompts:/home/prompts
+      - ./templates:/home/templates
+      - ./datasets:/home/datasets
+    cap_add:
+      - SYS_ADMIN
